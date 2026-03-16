@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sagar Thapliyal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:black;
+color:#00ff00;
+font-family:monospace;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+overflow:hidden;
+
+}
+
+/* MATRIX CANVAS */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* PROFILE */
+
+img{
+
+width:150px;
+height:150px;
+border-radius:50%;
+border:3px solid #00ff00;
+box-shadow:0 0 20px #00ff00;
+margin-bottom:20px;
+
+}
+
+h1{
+
+font-size:28px;
+text-shadow:0 0 10px #00ff00;
+
+}
+
+p{
+
+margin-top:10px;
+font-size:16px;
+
+}
+
+button{
+
+margin-top:20px;
+padding:12px 25px;
+font-size:16px;
+background:#00ff00;
+border:none;
+cursor:pointer;
+box-shadow:0 0 10px #00ff00;
+
+}
+
+button:hover{
+
+background:#00cc00;
+
+}
+
+</style>
+
+</head>
+
+<body onclick="playSound()">
+
+<canvas id="matrix"></canvas>
+
+<img src="mywebsite/img/myphoto.jpeg">
+
+<h1 id="typing"></h1>
+
+<p>
+
+Hello 👋<br>
+
+My Name is <b>Sagar Thapliyal</b><br>
+
+Diploma Student 🎓<br>
+
+Learning Coding &💻📈<br>
+
+Future Developer 🚀
+
+</p>
+
+<a href="https://instagram.com/sagar_thapliyal___" target="_blank">
+
+<button>Follow Me On Instagram</button>
+
+</a>
+
+<p id="status">Click anywhere to start music 🔊</p>
+
+<audio id="mysound" loop>
+
+<source src="mywebsite/sound/mysound.mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+
+/* SOUND */
+
+function playSound(){
+
+var sound=document.getElementById("mysound");
+
+sound.play();
+
+document.getElementById("status").innerText="Music Playing 🔊";
+
+}
+
+/* TYPING EFFECT */
+
+var text="Welcome To the page bro ";
+
+var i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,80);
+
+}
+
+}
+
+typing();
+
+/* MATRIX EFFECT */
+
+var canvas=document.getElementById("matrix");
+
+var ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+
+canvas.width=window.innerWidth;
+
+var letters="01";
+
+letters=letters.split("");
+
+var fontSize=14;
+
+var columns=canvas.width/fontSize;
+
+var drops=[];
+
+for(var x=0;x<columns;x++)
+
+drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#0F0";
+
+ctx.font=fontSize+"px monospace";
+
+for(var i=0;i<drops.length;i++){
+
+var text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)
+
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,33);
+
+</script>
+
+</body>
+
+</html>
